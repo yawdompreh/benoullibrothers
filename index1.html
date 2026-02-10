@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brachistochrone & Orbital Mechanics Connection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0e17;
+            color: #e0f7fa;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a237e, #311b92);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #82b1ff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #bbdefb;
+            font-size: 1.2rem;
+        }
+        
+        .connection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .connection-grid { grid-template-columns: 1fr; }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(82, 145, 255, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #5291ff;
+        }
+        
+        h2 {
+            color: #82b1ff;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #304ffe;
+            padding-bottom: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid rgba(82, 145, 255, 0.2);
+        }
+        
+        .comparison-table th {
+            background: rgba(48, 79, 254, 0.3);
+            color: #bbdefb;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .equation {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #ffcc80;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .visualization {
+            height: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+        }
+        
+        #earth { background: #2196f3; width: 80px; height: 80px; top: 110px; left: 50px; }
+        #mars { background: #f44336; width: 60px; height: 60px; top: 120px; left: 500px; }
+        #sun { background: #ff9800; width: 100px; height: 100px; top: 100px; left: 300px; }
+        
+        .trajectory {
+            position: absolute;
+            width: 400px;
+            height: 200px;
+            border: 2px dashed #4caf50;
+            border-radius: 50%;
+            top: 50px;
+            left: 200px;
+            transform: rotate(20deg);
+        }
+        
+        .brachistochrone-curve {
+            position: absolute;
+            width: 400px;
+            height: 200px;
+            border: 2px solid #ff4081;
+            border-radius: 200px/100px;
+            top: 80px;
+            left: 150px;
+            transform: rotate(-10deg);
+        }
+        
+        .insight-box {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .propulsion-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .propulsion-card {
+            background: rgba(0, 150, 136, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #009688;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #90a4ae;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brachistochrone → Orbital Mechanics</h1>
+            <p class="subtitle">How a 1696 Math Problem Shapes Space Travel Today</p>
+        </header>
+        
+        <div class="connection-grid">
+            <div class="card">
+                <h2>Mathematical Connection</h2>
+                <div class="equation">
+                    Brachistochrone: T = ∫√[(1+y'²)/(2gy)] dx
+                </div>
+                <div class="equation">
+                    Orbit: δ∫(T - V) dt = 0 (Hamilton's Principle)
+                </div>
+                <p>Both are <strong>variational problems</strong> solved with Euler-Lagrange equations:</p>
+                <div class="equation">
+                    d/dt(∂L/∂ẋ) - ∂L/∂x = 0
+                </div>
+                <div class="insight-box">
+                    <strong>Key Insight:</strong> The cycloid solution to the brachistochrone is 
+                    a <em>special case</em> of orbital mechanics in a uniform gravity field.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Visual Comparison</h2>
+                <div class="visualization">
+                    <div class="planet" id="sun"></div>
+                    <div class="planet" id="earth"></div>
+                    <div class="planet" id="mars"></div>
+                    <div class="trajectory"></div>
+                    <div class="brachistochrone-curve"></div>
+                </div>
+                <p><span style="color: #4caf50">Green dashed</span>: Hohmann transfer orbit (minimum energy)</p>
+                <p><span style="color: #ff4081">Pink solid</span>: Brachistochrone-like trajectory (minimum time)</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Direct Applications in Spaceflight</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Space Mission Aspect</th>
+                        <th>Brachistochrone Principle Applied</th>
+                        <th>Example Mission</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Interplanetary Transfer</strong></td>
+                        <td>Time-optimal trajectories with continuous thrust</td>
+                        <td>Solar Electric Propulsion missions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gravity Assists</strong></td>
+                        <td>Cycloidal path segments around planets</td>
+                        <td>Voyager, Cassini missions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Low-Thrust Spirals</strong></td>
+                        <td>Analogous to rolling wheel generating cycloid</td>
+                        <td>Dawn mission (Vesta → Ceres)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Optimal Launch Windows</strong></td>
+                        <td>Finding "fastest path" between planetary positions</td>
+                        <td>Mars launch opportunities every 26 months</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="insight-box">
+                <strong>Historical Note:</strong> The same mathematical tools developed for the brachistochrone 
+                (calculus of variations) were later used by Legendre, Lagrange, and Hamilton to derive 
+                orbital mechanics equations.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Propulsion Types & Optimal Paths</h2>
+            <div class="propulsion-types">
+                <div class="propulsion-card">
+                    <h3>Chemical Rockets</h3>
+                    <p><strong>Path:</strong> Hohmann transfers (impulsive burns)</p>
+                    <p><strong>Analog:</strong> Straight line descent (not optimal time)</p>
+                </div>
+                <div class="propulsion-card">
+                    <h3>Ion/Solar Electric</h3>
+                    <p><strong>Path:</strong> Continuous spiral trajectories</p>
+                    <p><strong>Analog:</strong> Brachistochrone (time-optimal)</p>
+                </div>
+                <div class="propulsion-card">
+                    <h3>Future: Constant Acceleration</h3>
+                    <p><strong>Path:</strong> Exact cycloid solutions reappear</p>
+                    <p><strong>Example:</strong> Solar sails with constant light pressure</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>General Relativity Extension</h2>
+            <p>In Einstein's theory of gravity, the connection becomes even deeper:</p>
+            <div class="equation">
+                Geodesic Equation: d²xᵐ/dτ² + Γᵐₐₑ(dxᵐ/dτ)(dxᵐ/dτ) = 0
+            </div>
+            <p>Where the <strong>Christoffel symbols Γ</strong> play the role of the "gravity well shape"</p>
+            <div class="insight-box">
+                <strong>Profound Insight:</strong> Just as particles follow brachistochrones 
+                in Newtonian gravity, they follow <em>spacetime geodesics</em> in general relativity. 
+                Both are "paths of extremal proper time" for the moving object.
+            </div>
+        </div>
+        
+        <footer>
+            <p>Mathematics of Optimization → Physics of Orbits → Engineering of Space Travel</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                From Bernoulli's 1696 challenge to modern interplanetary mission planning
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple animation for the visualization
+        const trajectory = document.querySelector('.trajectory');
+        const brachistochrone = document.querySelector('.brachistochrone-curve');
+        
+        let angle = 0;
+        
+        function animateOrbits() {
+            angle += 0.5;
+            
+            // Rotate orbits slightly to show dynamic nature
+            trajectory.style.transform = `rotate(${20 + Math.sin(angle * 0.01) * 5}deg)`;
+            brachistochrone.style.transform = `rotate(${-10 + Math.cos(angle * 0.01) * 5}deg)`;
+            
+            // Pulsing effect for planets
+            const earth = document.getElementById('earth');
+            const mars = document.getElementById('mars');
+            
+            const scale = 1 + 0.05 * Math.sin(angle * 0.02);
+            earth.style.transform = `scale(${scale})`;
+            mars.style.transform = `scale(${1 + 0.05 * Math.cos(angle * 0.02)})`;
+            
+            requestAnimationFrame(animateOrbits);
+        }
+        
+        // Start animation
+        setTimeout(() => {
+            animateOrbits();
+        }, 1000);
+        
+        // Add interactive explanation
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.addEventListener('click', function() {
+                const insights = [
+                    "The Euler-Lagrange equation is the mathematical bridge between these problems",
+                    "Continuous low-thrust propulsion enables brachistochrone-like space trajectories",
+                    "Gravity assists create cycloidal path segments naturally",
+                    "In strong gravity fields, spacetime itself is 'curved' like the brachistochrone"
+                ];
+                
+                if (index < insights.length) {
+                    alert(`Insight: ${insights[index]}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
